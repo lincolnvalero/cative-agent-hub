@@ -62,9 +62,9 @@ export default function Home() {
         ) : (
           <div className="flex items-center justify-center min-h-96">
             <div className="text-center">
-              <p className="text-text-secondary mb-2">No agents found</p>
+              <p className="text-text-secondary mb-2">Nenhum agente encontrado</p>
               <p className="text-text-dim text-sm">
-                Try adjusting your search or filters
+                Tente ajustar sua busca ou os filtros
               </p>
             </div>
           </div>

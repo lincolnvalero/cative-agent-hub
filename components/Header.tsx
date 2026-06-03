@@ -38,7 +38,7 @@ export function Header({
             <div className="relative hidden sm:block">
               <input
                 type="text"
-                placeholder="Search agents..."
+                placeholder="Buscar agentes..."
                 onChange={(e) => onSearch(e.target.value)}
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setSearchFocused(false)}

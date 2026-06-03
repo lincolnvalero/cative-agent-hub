@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { Agent, getModelColor } from '@/lib/agents'
+import { Agent, getModelColor, CATEGORY_LABELS } from '@/lib/agents'
 import { X, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 
@@ -69,13 +69,13 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
               {/* Category & Model */}
               <div className="space-y-3">
                 <div>
-                  <p className="text-xs text-text-dim mb-1">Category</p>
+                  <p className="text-xs text-text-dim mb-1">Categoria</p>
                   <p className="text-sm font-medium text-text-primary">
-                    {agent.category}
+                    {CATEGORY_LABELS[agent.category]}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-text-dim mb-1">Model</p>
+                  <p className="text-xs text-text-dim mb-1">Modelo</p>
                   <div
                     className="inline-block px-4 py-2 rounded-lg font-semibold text-sm"
                     style={{
@@ -90,7 +90,7 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
 
               {/* Full Description */}
               <div>
-                <p className="text-xs text-text-dim mb-2">Description</p>
+                <p className="text-xs text-text-dim mb-2">Descrição</p>
                 <p className="text-sm leading-relaxed text-text-secondary">
                   {agent.description}
                 </p>
@@ -124,14 +124,14 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
                   }}
                 >
                   <p className="text-xs font-semibold text-yellow-500">
-                    This is a custom agent with specialized governance features.
+                    Este é um agente personalizado com recursos especializados de governança de código.
                   </p>
                 </div>
               )}
 
               {/* Copy Command */}
               <div>
-                <p className="text-xs text-text-dim mb-2">Invocation Command</p>
+                <p className="text-xs text-text-dim mb-2">Comando de Invocação</p>
                 <button
                   onClick={handleCopy}
                   className="w-full p-4 rounded-lg font-mono text-sm transition-all duration-300 flex items-center justify-between group"
@@ -152,7 +152,7 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
                 </button>
                 {copied && (
                   <p className="text-xs text-green-400 mt-2">
-                    Copied to clipboard!
+                    Copiado para a área de transferência!
                   </p>
                 )}
               </div>
@@ -170,13 +170,13 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
                   }}
                 >
                   <p className="text-text-secondary">
-                    Use this command to invoke the agent:
+                    Use este comando para invocar o agente no Claude Code:
                   </p>
                   <code className="font-mono text-xs text-blue-400 block">
                     /{agent.id}
                   </code>
                   <p className="text-text-dim text-xs mt-3">
-                    Describe your task or provide context for the agent to analyze and assist.
+                    Descreva sua tarefa ou forneça contexto para o agente analisar e auxiliar.
                   </p>
                 </div>
               </div>

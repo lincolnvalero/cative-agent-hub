@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Agent, getModelColor, getCategoryColor } from '@/lib/agents'
+import { Agent, getModelColor, getCategoryColor, CATEGORY_LABELS } from '@/lib/agents'
 import { ArrowRight } from 'lucide-react'
 
 interface AgentCardProps {
@@ -56,7 +56,7 @@ export function AgentCard({ agent, onClick, index }: AgentCardProps) {
                 style={{ backgroundColor: categoryColor }}
               />
               <span className="text-xs font-medium text-text-secondary">
-                {agent.category}
+                {CATEGORY_LABELS[agent.category]}
               </span>
             </div>
 
@@ -83,7 +83,7 @@ export function AgentCard({ agent, onClick, index }: AgentCardProps) {
                   border: '1px solid #F5A623',
                 }}
               >
-                Custom
+                Personalizado
               </div>
             </div>
           )}

@@ -1,6 +1,6 @@
 'use client'
 
-import { Category } from '@/lib/agents'
+import { Category, CATEGORY_LABELS } from '@/lib/agents'
 
 interface FilterTabsProps {
   categories: Category[]
@@ -37,7 +37,7 @@ export function FilterTabs({
             color: activeCategory === null ? '#E8ECF5' : '#636D85',
           }}
         >
-          All
+          Todos
         </button>
 
         {categories.map((category) => (
@@ -59,7 +59,7 @@ export function FilterTabs({
             }}
           >
             <span className="mr-2">{categoryEmojis[category]}</span>
-            {category}
+            {CATEGORY_LABELS[category]}
           </button>
         ))}
       </div>
