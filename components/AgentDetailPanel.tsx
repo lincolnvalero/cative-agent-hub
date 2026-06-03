@@ -1,0 +1,192 @@
+'use client'
+
+import { motion, AnimatePresence } from 'framer-motion'
+import { Agent, getModelColor } from '@/lib/agents'
+import { X, Copy, Check } from 'lucide-react'
+import { useState } from 'react'
+
+interface AgentDetailPanelProps {
+  agent: Agent | null
+  onClose: () => void
+}
+
+export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = () => {
+    if (agent) {
+      navigator.clipboard.writeText(`/${agent.id}`)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    }
+  }
+
+  if (!agent) return null
+
+  const modelColor = getModelColor(agent.model)
+
+  return (
+    <AnimatePresence>
+      {agent && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black bg-opacity-40 z-40"
+          />
+
+          {/* Panel */}
+          <motion.div
+            initial={{ x: 420 }}
+            animate={{ x: 0 }}
+            exit={{ x: 420 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="fixed right-0 top-0 h-screen w-full max-w-[420px] overflow-y-auto z-50"
+            style={{
+              backgroundColor: '#0D0F17',
+              borderLeft: '1px solid #1A1F2E',
+            }}
+          >
+            {/* Header */}
+            <div className="sticky top-0 flex items-center justify-between p-6 border-b"
+              style={{ borderColor: '#1A1F2E' }}>
+              <h2 className="font-mono text-xl font-bold text-white">
+                {agent.displayName}
+              </h2>
+              <button
+                onClick={onClose}
+                className="p-2 hover:bg-bg-card-hover rounded-lg transition-colors"
+              >
+                <X size={20} className="text-text-secondary" />
+              </button>
+            </div>
+
+            {/* Content */}
+            <div className="p-6 space-y-6">
+              {/* Category & Model */}
+              <div className="space-y-3">
+                <div>
+                  <p className="text-xs text-text-dim mb-1">Category</p>
+                  <p className="text-sm font-medium text-text-primary">
+                    {agent.category}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-text-dim mb-1">Model</p>
+                  <div
+                    className="inline-block px-4 py-2 rounded-lg font-semibold text-sm"
+                    style={{
+                      backgroundColor: modelColor.bg,
+                      color: modelColor.text,
+                    }}
+                  >
+                    {modelColor.label}
+                  </div>
+                </div>
+              </div>
+
+              {/* Full Description */}
+              <div>
+                <p className="text-xs text-text-dim mb-2">Description</p>
+                <p className="text-sm leading-relaxed text-text-secondary">
+                  {agent.description}
+                </p>
+              </div>
+
+              {/* All Tags */}
+              <div>
+                <p className="text-xs text-text-dim mb-2">Tags</p>
+                <div className="flex flex-wrap gap-2">
+                  {agent.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs px-3 py-1.5 rounded-full text-text-secondary"
+                      style={{
+                        backgroundColor: '#1A1F2E',
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Custom badge */}
+              {agent.isCustom && (
+                <div
+                  className="p-3 rounded-lg border"
+                  style={{
+                    backgroundColor: 'rgba(245, 166, 35, 0.05)',
+                    borderColor: '#F5A623',
+                  }}
+                >
+                  <p className="text-xs font-semibold text-yellow-500">
+                    This is a custom agent with specialized governance features.
+                  </p>
+                </div>
+              )}
+
+              {/* Copy Command */}
+              <div>
+                <p className="text-xs text-text-dim mb-2">Invocation Command</p>
+                <button
+                  onClick={handleCopy}
+                  className="w-full p-4 rounded-lg font-mono text-sm transition-all duration-300 flex items-center justify-between group"
+                  style={{
+                    backgroundColor: '#1A1F2E',
+                    border: '1px solid #2E3450',
+                  }}
+                >
+                  <span className="text-text-primary">/{agent.id}</span>
+                  {copied ? (
+                    <Check size={16} className="text-green-400" />
+                  ) : (
+                    <Copy
+                      size={16}
+                      className="text-text-secondary group-hover:text-text-primary transition-colors"
+                    />
+                  )}
+                </button>
+                {copied && (
+                  <p className="text-xs text-green-400 mt-2">
+                    Copied to clipboard!
+                  </p>
+                )}
+              </div>
+
+              {/* How to Use */}
+              <div>
+                <p className="text-xs text-text-dim mb-3 font-semibold">
+                  Como usar
+                </p>
+                <div
+                  className="p-4 rounded-lg space-y-2 text-sm"
+                  style={{
+                    backgroundColor: '#0A0C12',
+                    borderLeft: '3px solid #60A5FA',
+                  }}
+                >
+                  <p className="text-text-secondary">
+                    Use this command to invoke the agent:
+                  </p>
+                  <code className="font-mono text-xs text-blue-400 block">
+                    /{agent.id}
+                  </code>
+                  <p className="text-text-dim text-xs mt-3">
+                    Describe your task or provide context for the agent to analyze and assist.
+                  </p>
+                </div>
+              </div>
+
+              {/* Spacer */}
+              <div className="h-4" />
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  )
+}

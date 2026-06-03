@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #08090D;
+  color: #E8ECF5;
+  font-family: var(--font-ibm-plex-sans, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0F17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A1F2E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E3450;
+}
+
+/* Smooth transitions */
+button,
+a {
+  transition: all 0.2s ease-out;
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+}
+
+/* Input focus */
+input:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+}
