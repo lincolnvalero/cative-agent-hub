@@ -6,6 +6,7 @@ import { Header } from '@/components/Header'
 import { FilterTabs } from '@/components/FilterTabs'
 import { AgentCard } from '@/components/AgentCard'
 import { AgentDetailPanel } from '@/components/AgentDetailPanel'
+import { InstructionsPanel } from '@/components/InstructionsPanel'
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -82,22 +83,7 @@ export default function Home() {
           </div>
         )}
 
-        {/* Informação sobre a API */}
-        <div
-          className="mt-12 rounded-xl p-6 border max-w-2xl"
-          style={{ backgroundColor: '#0D0F17', borderColor: '#1A1F2E' }}
-        >
-          <p className="font-mono text-xs font-semibold mb-2" style={{ color: '#636D85' }}>
-            USAR EM QUALQUER MÁQUINA
-          </p>
-          <p className="text-sm mb-3" style={{ color: '#8B93A7' }}>
-            Clique em um agente → copie o prompt de invocação remota → cole para qualquer Claude.
-            A IA buscará a definição completa e executará exatamente conforme projetado.
-          </p>
-          <code className="text-xs font-mono" style={{ color: '#636D85' }}>
-            GET https://cative-agent-hub-web.vercel.app/api/agents/{'{id}'}
-          </code>
-        </div>
+        <InstructionsPanel />
       </div>
 
       <AgentDetailPanel
