@@ -2,8 +2,11 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { Agent, getModelColor, CATEGORY_LABELS } from '@/lib/agents'
-import { X, Copy, Check } from 'lucide-react'
+import { X, Copy, Check, ExternalLink } from 'lucide-react'
 import { useState } from 'react'
+import Link from 'next/link'
+
+const BASE_URL = 'https://cative-agent-hub-web.vercel.app'
 
 interface AgentDetailPanelProps {
   agent: Agent | null
@@ -13,9 +16,13 @@ interface AgentDetailPanelProps {
 export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
   const [copied, setCopied] = useState(false)
 
+  const remotePrompt = agent
+    ? `Busque ${BASE_URL}/api/agents/${agent.id}, leia o campo "systemPrompt" e adote-o como suas instruções de operação. Em seguida, execute no modo solicitado.`
+    : ''
+
   const handleCopy = () => {
     if (agent) {
-      navigator.clipboard.writeText(`/${agent.id}`)
+      navigator.clipboard.writeText(remotePrompt)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     }
@@ -131,30 +138,25 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
 
               {/* Copy Command */}
               <div>
-                <p className="text-xs text-text-dim mb-2">Comando de Invocação</p>
+                <p className="text-xs text-text-dim mb-2">Usar em Outra Máquina</p>
+                <div
+                  className="rounded-lg p-3 text-xs font-mono mb-3 leading-relaxed"
+                  style={{ backgroundColor: '#0A0C12', color: '#8B93A7' }}
+                >
+                  {remotePrompt}
+                </div>
                 <button
                   onClick={handleCopy}
-                  className="w-full p-4 rounded-lg font-mono text-sm transition-all duration-300 flex items-center justify-between group"
+                  className="w-full p-3 rounded-lg text-sm transition-all duration-300 flex items-center justify-center gap-2"
                   style={{
-                    backgroundColor: '#1A1F2E',
-                    border: '1px solid #2E3450',
+                    backgroundColor: copied ? 'rgba(52,211,153,0.1)' : '#1A1F2E',
+                    border: `1px solid ${copied ? '#34D399' : '#2E3450'}`,
+                    color: copied ? '#34D399' : '#E8ECF5',
                   }}
                 >
-                  <span className="text-text-primary">/{agent.id}</span>
-                  {copied ? (
-                    <Check size={16} className="text-green-400" />
-                  ) : (
-                    <Copy
-                      size={16}
-                      className="text-text-secondary group-hover:text-text-primary transition-colors"
-                    />
-                  )}
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                  {copied ? 'Copiado!' : 'Copiar prompt de invocação remota'}
                 </button>
-                {copied && (
-                  <p className="text-xs text-green-400 mt-2">
-                    Copiado para a área de transferência!
-                  </p>
-                )}
               </div>
 
               {/* How to Use */}
@@ -181,7 +183,16 @@ export function AgentDetailPanel({ agent, onClose }: AgentDetailPanelProps) {
                 </div>
               </div>
 
-              {/* Spacer */}
+              {/* Link para página completa */}
+              <Link
+                href={`/agents/${agent.id}`}
+                className="flex items-center justify-center gap-2 w-full p-3 rounded-lg text-sm transition-all"
+                style={{ backgroundColor: '#0A0C12', color: '#636D85', border: '1px solid #1A1F2E' }}
+              >
+                <ExternalLink size={14} />
+                Ver definição completa
+              </Link>
+
               <div className="h-4" />
             </div>
           </motion.div>

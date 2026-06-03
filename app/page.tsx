@@ -40,13 +40,14 @@ export default function Home() {
         haikuCount={haikuCount}
       />
 
-      <FilterTabs
-        categories={categories}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-      />
+      {categories.length > 1 && (
+        <FilterTabs
+          categories={categories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+        />
+      )}
 
-      {/* Grid */}
       <div className="px-6 py-8">
         {filteredAgents.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -58,6 +59,17 @@ export default function Home() {
                 index={index}
               />
             ))}
+
+            {/* Placeholder para agentes da outra máquina */}
+            <div
+              className="rounded-lg border border-dashed p-6 flex flex-col items-center justify-center gap-3 opacity-40 cursor-default"
+              style={{ borderColor: '#2E3450', minHeight: 200 }}
+            >
+              <div className="text-2xl" style={{ color: '#2E3450' }}>+</div>
+              <p className="text-xs text-center" style={{ color: '#4A5168' }}>
+                Agentes da outra máquina serão adicionados aqui
+              </p>
+            </div>
           </div>
         ) : (
           <div className="flex items-center justify-center min-h-96">
@@ -69,9 +81,25 @@ export default function Home() {
             </div>
           </div>
         )}
+
+        {/* Informação sobre a API */}
+        <div
+          className="mt-12 rounded-xl p-6 border max-w-2xl"
+          style={{ backgroundColor: '#0D0F17', borderColor: '#1A1F2E' }}
+        >
+          <p className="font-mono text-xs font-semibold mb-2" style={{ color: '#636D85' }}>
+            USAR EM QUALQUER MÁQUINA
+          </p>
+          <p className="text-sm mb-3" style={{ color: '#8B93A7' }}>
+            Clique em um agente → copie o prompt de invocação remota → cole para qualquer Claude.
+            A IA buscará a definição completa e executará exatamente conforme projetado.
+          </p>
+          <code className="text-xs font-mono" style={{ color: '#636D85' }}>
+            GET https://cative-agent-hub-web.vercel.app/api/agents/{'{id}'}
+          </code>
+        </div>
       </div>
 
-      {/* Detail Panel */}
       <AgentDetailPanel
         agent={selectedAgent}
         onClose={() => setSelectedAgent(null)}
